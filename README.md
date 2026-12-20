@@ -1,5 +1,7 @@
 # OCT graft function prediction
 
+**English** · [简体中文](README.zh-CN.md)
+
 Code accompanying the study of optical coherence tomography (OCT) measurements for predicting delayed graft function (DGF) in deceased-donor kidneys. Start with the three analysis-ready feature tables to run prediction, or use individual OCT B-scans to demonstrate lumen segmentation.
 
 ## Repository layout
@@ -127,5 +129,3 @@ This writes the paired ROC-AUC comparisons in Supplementary Section 2.2. Startin
 | Supplementary hyperparameter search settings and 52-kidney grid audit | `prediction/analyze_prediction_results.py` |
 
 The classifier outputs use DGF as label 1 and IGF as label 0. The Fig. 5 ROC rendering uses IGF as the displayed positive class, as specified in the figure caption.
-
-

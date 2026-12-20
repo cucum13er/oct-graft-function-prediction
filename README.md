@@ -13,7 +13,16 @@ Code accompanying the study of optical coherence tomography (OCT) measurements f
 | [`data/`](data/README.md) | Locations for the three prediction tables and downloaded model weights |
 | [`examples/lumen_segmentation/`](examples/lumen_segmentation/README.md) | Example B-scan layout and mask review instructions |
 
-Visual tracking, B-scan pose estimation, capsule-referenced alignment, and extraction of spatial measurements from the aligned scans are handled by the companion tracking workflow. This repository consumes its spatial measurements as a kidney-level CSV.
+## Companion repository: OCT Camera Tracking
+
+This repository handles lumen and capsule segmentation and review, feature-table assembly, and graft function prediction. [OCT Camera Tracking](https://github.com/cucum13er/oct-camera-tracking) handles camera–OCT synchronization, hand-eye calibration, and 3D B-scan pose reconstruction. It also provides the capsule-referenced alignment and lumen spatial-feature workflow. Access to the companion repository currently requires GitHub permission.
+
+| Handoff | Files and entry points |
+| --- | --- |
+| Segmentation → tracking | Save accepted lumen B-scans and masks under the case review directory’s `images/` and `masks/` subdirectories. Save capsule review outputs for those same B-scans under its `capsule_reviewed/` subdirectory, with matching file stems. Pass the case review directory to `align_capsule_lumen.py --review-root`. See the [lumen workflow](https://github.com/cucum13er/oct-camera-tracking/blob/main/LUMEN_WORKFLOW.md) for the layout. |
+| Tracking → prediction | The tracking workflow exports anterior/posterior occurrence and capsule-referenced depth features as a case-level CSV. For prediction, the spatial columns are assembled by `case_num` with the required clinical and OCT morphology features and outcome in `kidney_spatial_candidates.csv`. See the [prediction table layout](data/README.md#prediction-inputs). |
+
+Use the [camera tracking and reconstruction guide](https://github.com/cucum13er/oct-camera-tracking/blob/main/WORKFLOW.md) for camera poses and MATLAB point clouds. The 2D lumen workflow can start with reviewed masks. If you already have the analysis-ready tables, you can go directly to prediction.
 
 ## Environment
 
